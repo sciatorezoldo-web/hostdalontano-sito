@@ -49,10 +49,13 @@ export function confirmationEmail(name: string, location: string, interest: stri
   const info = INTEREST[interest] || INTEREST.gestione;
   const first = name.split(" ")[0] || name;
   const subject = "Ho ricevuto la tua richiesta · Host da Lontano";
+  const hasPlace = location.trim() !== "" && location !== "—";
+  const placeText = hasPlace ? `per la casa a ${location}` : "per la tua casa";
+  const placeHtml = hasPlace ? `per la casa a <strong>${esc(location)}</strong>` : "per la tua casa";
   const text = [
     `Ciao ${first},`,
     "",
-    `grazie per avermi scritto. Ho ricevuto la tua richiesta per la casa a ${location} e ti rispondo personalmente entro 24 ore, ${info.promise}.`,
+    `grazie per avermi scritto. Ho ricevuto la tua richiesta ${placeText} e ti rispondo personalmente entro 24 ore, ${info.promise}.`,
     "",
     "Se vuoi aggiungere qualcosa, come il link del tuo annuncio o qualche foto, rispondi pure a questa email.",
     "",
@@ -64,7 +67,7 @@ export function confirmationEmail(name: string, location: string, interest: stri
   ].join("\n");
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#15271e;max-width:560px">
 <p>Ciao ${esc(first)},</p>
-<p>grazie per avermi scritto. Ho ricevuto la tua richiesta per la casa a <strong>${esc(location)}</strong> e ti rispondo personalmente <strong>entro 24 ore</strong>, ${esc(info.promise)}.</p>
+<p>grazie per avermi scritto. Ho ricevuto la tua richiesta ${placeHtml} e ti rispondo personalmente <strong>entro 24 ore</strong>, ${esc(info.promise)}.</p>
 <p>Se vuoi aggiungere qualcosa, come il link del tuo annuncio o qualche foto, rispondi pure a questa email.</p>
 <p>A presto,<br>Giuseppe<br><a href="${SITE}" style="color:#2c6650">Host da Lontano</a></p>
 <p style="font-size:12px;color:#64746a;border-top:1px solid #dce5de;padding-top:10px;margin-top:22px">Hai ricevuto questa email perché hai compilato il modulo su hostdalontano.com. Se non sei stato tu, ignorala: non riceverai altri messaggi. <a href="${SITE}/privacy.html" style="color:#64746a">Privacy</a></p>
